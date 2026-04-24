@@ -1,0 +1,1 @@
+"Always read docs/master.md and docs/tdd.md before creating any artifact."
