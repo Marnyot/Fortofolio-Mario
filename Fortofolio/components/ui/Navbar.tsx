@@ -2,14 +2,17 @@
 
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { NAV_LINKS } from '@/lib/constants'
+import { NAV_LINKS, HERO } from '@/lib/constants'
 import { PillButton } from '@/components/ui/PillButton'
+import { useLenis } from '@/components/animations/LenisProvider'
+import { prefersReducedMotion } from '@/lib/motion'
 
 export function Navbar() {
   const navRef = useRef<HTMLElement>(null)
+  const lenisRef = useLenis()
 
   useEffect(() => {
-    if (!navRef.current) return
+    if (!navRef.current || prefersReducedMotion()) return
     gsap.fromTo(
       navRef.current,
       { y: -100, opacity: 0 },
@@ -19,21 +22,18 @@ export function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
-    gsap.to(window, {
-      duration: 1,
-      ease: 'power3.inOut',
-      scrollTo: { y: href, offsetY: 64 },
-    })
+    const lenis = lenisRef?.current
+    if (lenis) {
+      lenis.scrollTo(href, { offset: -64, duration: 1.1 })
+      return
+    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-50 flex h-16 items-center justify-between px-6 backdrop-blur-md border-b"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--color-bg) 80%, transparent)',
-        borderColor: 'var(--color-glass-border)',
-      }}
+      className="sticky top-0 z-50 flex h-16 items-center justify-between px-6 bg-transparent"
     >
       <a
         href="#hero"
@@ -62,8 +62,8 @@ export function Navbar() {
         ))}
       </ul>
 
-      <PillButton variant="outline" href="mailto:marioardhana37@gmail.com">
-        Let&apos;s Talk ↗
+      <PillButton variant="outline" href={HERO.cta.href}>
+        {HERO.cta.label}
       </PillButton>
     </nav>
   )

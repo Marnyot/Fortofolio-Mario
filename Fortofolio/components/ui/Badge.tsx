@@ -35,7 +35,7 @@ export function Badge({ children, variant = 'tech', className }: BadgeProps) {
     },
     focus: {
       backgroundColor: 'var(--color-accent)',
-      color: 'var(--color-card-text)',
+      color: 'var(--color-accent-ink)',
       fontWeight: 700,
       fontFamily: 'var(--font-display)',
     },

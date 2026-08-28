@@ -24,7 +24,7 @@ export function ExperienceSection() {
                       style={{
                         fontFamily: 'var(--font-mono)',
                         backgroundColor: 'var(--color-accent)',
-                        color: '#fff',
+                        color: 'var(--color-accent-ink)',
                       }}
                     >
                       {item.type}

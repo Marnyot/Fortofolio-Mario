@@ -2,8 +2,8 @@ import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google"
 import type { Metadata } from "next"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { GSAPProvider } from "@/components/animations/GSAPProvider"
+import { LenisProvider } from "@/components/animations/LenisProvider"
 import { cn } from "@/lib/utils"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Mario Valentino Ardhana — Fullstack Developer",
+  title: "Mario Valentino Ardhana, Fullstack Developer",
   description:
     "I build web apps and data-driven tools for businesses. Informatics student at Universitas Sebelas Maret.",
   keywords: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Mario Valentino Ardhana" }],
   openGraph: {
-    title: "Mario Valentino Ardhana — Fullstack Developer",
+    title: "Mario Valentino Ardhana, Fullstack Developer",
     description: "I build web apps and data-driven tools for businesses.",
     url: "https://mario-portfolio.vercel.app",
     type: "website",
@@ -53,7 +53,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={cn(
         "antialiased",
         plusJakartaSans.variable,
@@ -63,7 +62,7 @@ export default function RootLayout({
     >
       <body>
         <GSAPProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <LenisProvider>{children}</LenisProvider>
         </GSAPProvider>
       </body>
     </html>

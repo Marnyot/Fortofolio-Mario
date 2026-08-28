@@ -8,9 +8,9 @@ const pillButtonVariants = cva(
     variants: {
       variant: {
         outline:
-          'border-2 bg-transparent hover:bg-[var(--color-accent)] hover:text-white',
+          'border-2 bg-transparent hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]',
         filled:
-          'text-white',
+          'text-[var(--color-accent-ink)]',
       },
     },
     defaultVariants: {
