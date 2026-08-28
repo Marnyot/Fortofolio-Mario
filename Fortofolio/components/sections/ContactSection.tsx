@@ -19,7 +19,7 @@ export function ContactSection() {
           className="mb-3 block text-xs uppercase tracking-[0.25em]"
           style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-accent)' }}
         >
-          // get in touch
+          {'// get in touch'}
         </span>
         <SectionHeading>{CONTACT.heading}</SectionHeading>
         <ScrollReveal>
