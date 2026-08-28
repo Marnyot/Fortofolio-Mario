@@ -1,8 +1,10 @@
 allowBuilds:
+  '@tsparticles/engine': true
   msw: true
   sharp: true
   unrs-resolver: true
 onlyBuiltDependencies:
+  - '@tsparticles/engine'
   - msw
   - sharp
   - unrs-resolver

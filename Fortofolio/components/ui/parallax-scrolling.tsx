@@ -6,6 +6,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { HERO, SITE_META } from "@/lib/constants"
 import { ArrowLink } from "@/components/ui/ArrowLink"
+import { ParticlesNetwork } from "@/components/animations/ParticlesNetwork"
 import { useLenis } from "@/components/animations/LenisProvider"
 import { prefersReducedMotion } from "@/lib/motion"
 
@@ -47,7 +48,6 @@ export function ParallaxComponent() {
       })
 
       const layers = [
-        { layer: "1", yPercent: 70 },
         { layer: "2", yPercent: 55 },
         { layer: "4", yPercent: 10 },
       ]
@@ -112,24 +112,12 @@ export function ParallaxComponent() {
                 style={{ backgroundColor: "var(--color-accent)" }}
               />
 
-              <Image
-                src="/assets/parallax/layer-1.webp"
-                alt=""
-                fill
-                priority
-                quality={90}
-                data-parallax-layer="1"
-                className="pointer-events-none object-cover object-center"
-              />
-              <Image
-                src="/assets/parallax/layer-2.webp"
-                alt=""
-                fill
-                priority
-                quality={90}
+              <div
                 data-parallax-layer="2"
-                className="pointer-events-none object-cover object-center"
-              />
+                className="pointer-events-none absolute inset-0"
+              >
+                <ParticlesNetwork />
+              </div>
               <Image
                 src="/assets/parallax/layer-4.webp"
                 alt=""
