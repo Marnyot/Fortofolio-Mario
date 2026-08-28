@@ -100,24 +100,27 @@ export const EXPERIENCE = {
 }
 
 export const CONTACT = {
-  heading: "LET'S BUILD SOMETHING TOGETHER",
+  heading: "CONTACT",
   subtext: "Open for freelance projects, collaborations, or just a chat.",
   email: "marioardhana37@gmail.com",
   socials: [
     {
+      label: "Email",
+      value: "marioardhana37@gmail.com",
+      href: "mailto:marioardhana37@gmail.com",
+      icon: "Mail",
+    },
+    {
       label: "GitHub",
+      value: "github.com/Marnyot",
       href: "https://github.com/Marnyot",
       icon: "Github",
     },
     {
       label: "LinkedIn",
+      value: "linkedin.com/in/mariovalentino010",
       href: "https://www.linkedin.com/in/mariovalentino010",
       icon: "Linkedin",
-    },
-    {
-      label: "Email",
-      href: "mailto:marioardhana37@gmail.com",
-      icon: "Mail",
     },
   ],
 }
