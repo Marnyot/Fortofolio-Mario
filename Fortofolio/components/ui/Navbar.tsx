@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { NAV_LINKS, HERO } from '@/lib/constants'
-import { PillButton } from '@/components/ui/PillButton'
+import { NAV_LINKS } from '@/lib/constants'
 import { useLenis } from '@/components/animations/LenisProvider'
 import { prefersReducedMotion } from '@/lib/motion'
 
@@ -33,7 +32,7 @@ export function Navbar() {
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-50 flex h-16 items-center justify-between px-6 bg-transparent"
+      className="sticky top-0 z-50 flex h-16 items-center px-6 bg-transparent relative"
     >
       <a
         href="#hero"
@@ -47,7 +46,7 @@ export function Navbar() {
         Mario
       </a>
 
-      <ul className="hidden md:flex items-center gap-8">
+      <ul className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
         {NAV_LINKS.map((link) => (
           <li key={link.href}>
             <a
@@ -61,10 +60,6 @@ export function Navbar() {
           </li>
         ))}
       </ul>
-
-      <PillButton variant="outline" href={HERO.cta.href}>
-        {HERO.cta.label}
-      </PillButton>
     </nav>
   )
 }

@@ -5,7 +5,6 @@ import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { HERO, SITE_META } from "@/lib/constants"
-import { PillButton } from "@/components/ui/PillButton"
 import { ArrowLink } from "@/components/ui/ArrowLink"
 import { useLenis } from "@/components/animations/LenisProvider"
 import { prefersReducedMotion } from "@/lib/motion"
@@ -14,7 +13,6 @@ export function ParallaxComponent() {
   const parallaxRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const taglineRef = useRef<HTMLParagraphElement>(null)
-  const ctaRef = useRef<HTMLDivElement>(null)
   const secondaryCtaRef = useRef<HTMLDivElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
   const [imgError, setImgError] = useState(false)
@@ -66,7 +64,7 @@ export function ParallaxComponent() {
 
       if (prefersReducedMotion()) {
         gsap.set(
-          [headingRef.current, taglineRef.current, ctaRef.current, secondaryCtaRef.current, photoRef.current],
+          [headingRef.current, taglineRef.current, secondaryCtaRef.current, photoRef.current],
           { opacity: 1, x: 0, y: 0 }
         )
         return
@@ -83,14 +81,9 @@ export function ParallaxComponent() {
         { y: 0, opacity: 1, duration: 0.6, delay: 0.5 }
       )
       gsap.fromTo(
-        ctaRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.5, delay: 0.7 }
-      )
-      gsap.fromTo(
         secondaryCtaRef.current,
         { opacity: 0, x: 20 },
-        { opacity: 1, x: 0, duration: 0.5, delay: 0.8 }
+        { opacity: 1, x: 0, duration: 0.5, delay: 0.7 }
       )
       gsap.fromTo(
         photoRef.current,
@@ -124,6 +117,7 @@ export function ParallaxComponent() {
                 alt=""
                 fill
                 priority
+                quality={90}
                 data-parallax-layer="1"
                 className="pointer-events-none object-cover object-center"
               />
@@ -132,6 +126,7 @@ export function ParallaxComponent() {
                 alt=""
                 fill
                 priority
+                quality={90}
                 data-parallax-layer="2"
                 className="pointer-events-none object-cover object-center"
               />
@@ -140,31 +135,46 @@ export function ParallaxComponent() {
                 alt=""
                 fill
                 priority
+                quality={90}
                 data-parallax-layer="4"
                 className="pointer-events-none object-cover object-center"
               />
 
               <div className="absolute inset-0 z-20 flex items-center pt-20 pb-24 md:pt-24 md:pb-32">
-                <div className="max-w-6xl mx-auto px-6 w-full">
-                  <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+                <div className="max-w-7xl mx-auto px-6 w-full">
+                  <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+                    <h1 ref={headingRef} className="hero-heading order-1 opacity-0">
+                      {HERO.heading.map((line, i) => (
+                        <span key={i} className="block">
+                          {line === HERO.accentWord ? (
+                            <span className="accent">{line}</span>
+                          ) : (
+                            line
+                          )}
+                        </span>
+                      ))}
+                    </h1>
+
                     <div
                       ref={photoRef}
-                      className="order-1 flex justify-center opacity-0 lg:order-2 lg:col-span-4 lg:justify-end"
+                      className="order-2 flex shrink-0 justify-center opacity-0 lg:justify-end"
                     >
                       {!imgError ? (
-                        <Image
-                          src={HERO.image}
-                          alt={SITE_META.name}
-                          width={260}
-                          height={260}
-                          priority
-                          className="rounded-full object-cover"
-                          style={{ width: "auto", height: "auto", maxHeight: "260px" }}
-                          onError={() => setImgError(true)}
-                        />
+                        <div className="relative aspect-square w-[clamp(9rem,20vw,20rem)] overflow-hidden rounded-full">
+                          <Image
+                            src={HERO.image}
+                            alt={SITE_META.name}
+                            fill
+                            priority
+                            quality={90}
+                            sizes="(min-width: 1024px) 20vw, 40vw"
+                            className="object-cover"
+                            onError={() => setImgError(true)}
+                          />
+                        </div>
                       ) : (
                         <div
-                          className="w-[260px] h-[260px] rounded-full flex items-center justify-center"
+                          className="flex aspect-square w-[clamp(9rem,20vw,20rem)] items-center justify-center rounded-full"
                           style={{ background: "var(--color-card-bg)" }}
                         >
                           <span
@@ -179,46 +189,27 @@ export function ParallaxComponent() {
                         </div>
                       )}
                     </div>
+                  </div>
 
-                    <div className="order-2 lg:order-1 lg:col-span-8">
-                      <h1 ref={headingRef} className="hero-heading opacity-0">
-                        {HERO.heading.map((line, i) => (
-                          <span key={i} className="block">
-                            {line === HERO.accentWord ? (
-                              <span className="accent">{line}</span>
-                            ) : (
-                              line
-                            )}
-                          </span>
-                        ))}
-                      </h1>
-
-                      <div
-                        className="mt-8 max-w-xl border-t pt-6"
-                        style={{ borderColor: "var(--color-glass-border)" }}
-                      >
-                        <p
-                          ref={taglineRef}
-                          className="text-base leading-relaxed opacity-0"
-                          style={{
-                            fontFamily: "var(--font-body)",
-                            color: "var(--color-body)",
-                          }}
-                        >
-                          {HERO.tagline} {HERO.subTagline}
-                        </p>
-                        <div className="mt-6 flex flex-wrap items-center gap-6">
-                          <div ref={ctaRef} className="opacity-0">
-                            <PillButton variant="outline" href={HERO.cta.href}>
-                              {HERO.cta.label}
-                            </PillButton>
-                          </div>
-                          <div ref={secondaryCtaRef} className="opacity-0">
-                            <ArrowLink href={HERO.secondaryCta.href} onClick={scrollToWork}>
-                              {HERO.secondaryCta.label}
-                            </ArrowLink>
-                          </div>
-                        </div>
+                  <div
+                    className="mt-8 max-w-xl border-t pt-6"
+                    style={{ borderColor: "var(--color-glass-border)" }}
+                  >
+                    <p
+                      ref={taglineRef}
+                      className="text-base leading-relaxed opacity-0"
+                      style={{
+                        fontFamily: "var(--font-body)",
+                        color: "var(--color-body)",
+                      }}
+                    >
+                      {HERO.tagline} {HERO.subTagline}
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center gap-6">
+                      <div ref={secondaryCtaRef} className="opacity-0">
+                        <ArrowLink href={HERO.secondaryCta.href} onClick={scrollToWork}>
+                          {HERO.secondaryCta.label}
+                        </ArrowLink>
                       </div>
                     </div>
                   </div>
