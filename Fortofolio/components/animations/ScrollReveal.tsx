@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { prefersReducedMotion } from '@/lib/motion'
 
 interface ScrollRevealProps {
   children: React.ReactNode
@@ -23,6 +23,11 @@ export function ScrollReveal({
 
   useEffect(() => {
     if (!ref.current) return
+
+    if (prefersReducedMotion()) {
+      gsap.set(ref.current, { opacity: 1, y: 0 })
+      return
+    }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(

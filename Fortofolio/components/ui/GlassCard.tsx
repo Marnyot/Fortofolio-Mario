@@ -15,9 +15,9 @@ export function GlassCard({ children, className }: GlassCardProps) {
       height="auto"
       background="var(--color-card-bg)"
       borderRadius="16px"
-      borderColor="rgba(255, 255, 255, 0.06)"
-      glareColor="#A855F7"
-      glareOpacity={0.15}
+      borderColor="rgba(255, 255, 255, 0.08)"
+      glareColor="#FFFFFF"
+      glareOpacity={0.06}
       className={cn(className)}
     >
       <div className="dark-card p-6 md:p-8">{children}</div>
