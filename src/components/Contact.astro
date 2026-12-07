@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site';
+
+// `river`: the page's river flows into this water, so the shore opens in the middle.
+const { river = false } = Astro.props as { river?: boolean };
+
+// Closing scene, drawn once at build time.
+let seed = 23;
+const rnd = (a: number, b: number) => ((seed = (seed * 16807) % 2147483647), a + ((b - a) * seed) / 2147483647);
+const water = Array.from({ length: 90 }, (_, i) => {
+  const y = 150 + rnd(0, 1) ** 1.3 * 108;
+  return { d: `M${rnd(-20, 1420).toFixed(0)} ${y.toFixed(0)}h${(rnd(10, 30) + (y - 150) * rnd(0.1, 0.6)).toFixed(0)}`, cls: i % 4 ? 'faint' : 'soft' };
+});
+// reed clumps: [centre x, base y, stems]
+const clumps = [[70, 262, 11], [170, 258, 7], [1090, 256, 9], [1210, 262, 14], [1350, 250, 10]].map(([x, y, n], c) => ({
+  delay: -c * 1.3,
+  stems: Array.from({ length: n }, () => {
+    const sx = x + rnd(-38, 38), h = rnd(40, 118), lean = rnd(-22, 22);
+    return `M${sx} ${y}q${lean * 0.3} ${-h * 0.7} ${lean} ${-h}q${lean * 0.5} ${-6} ${lean * 0.9 + 6} ${10} M${sx + lean * 0.35} ${y - h * 0.45}l${lean > 0 ? -13 : 13} -9`;
+  }),
+}));
+---
+
+<footer id="contact" class:list={['relative overflow-x-clip', river && '-mt-36 md:-mt-40']}>
+  <svg class="block h-64 w-full md:h-72" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    {river ? (
+      <path class="line" d="M-20 148C220 144 440 153 627 150 M813 150C1000 154 1240 142 1460 148" />
+    ) : (
+      <>
+        <path class="line faint" d="M-20 150L150 112l90 14 130-52 70 20 60-14 150 70" />
+        <path class="line faint" d="M900 150l150-48 80 16 120-60 90 34 120-10" />
+        <path class="line soft" d="M-20 150C320 144 560 156 800 150S1220 142 1460 148" />
+      </>
+    )}
+    {water.map((w) => <path class={`line ${w.cls}`} d={w.d} />)}
+    <g class="bob">
+      <path class="line land" d="M640 200q80 24 168 0l-22 18h-122z"></path>
+      <path class="line" d="M690 207v-20h46v22 M682 189l31-14 31 14 M776 209v-30 M776 171a5 5 0 1 0 .1 0 M792 160l-18 68"></path>
+      <path class="line" d="M650 202v-26 M644 176h12v14h-12z"></path>
+      <circle class="ink glow" cx="650" cy="183" r="3"></circle>
+      <path class="line faint" d="M628 232h54 M700 240h90 M650 250h40"></path>
+    </g>
+    {clumps.map((clump) => (
+      <g class="sway" style={`animation-delay:${clump.delay}s`}>
+        {clump.stems.map((d) => <path class="line soft" d={d} />)}
+      </g>
+    ))}
+  </svg>
+  <div class="border-rule flex flex-wrap justify-between gap-x-8 gap-y-3 border-t px-4 py-5 font-mono text-xs md:px-9">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span class="flex flex-wrap gap-x-5 gap-y-2">
+      <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="underline" href={site.linkedin}>LinkedIn</a>
+      <a class="underline" href={site.github}>GitHub</a>
+    </span>
+  </div>
+</footer>
