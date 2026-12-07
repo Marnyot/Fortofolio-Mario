@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+
+// Drop a photo at src/assets/portrait.jpg (or .png / .webp) and it appears in the frame.
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true });
+const portrait = Object.values(found)[0]?.default;
+
+const facts = [
+  ['Languages', 'TypeScript, JavaScript, PHP, Go'],
+  ['Frontend', 'Next.js, React, Tailwind CSS'],
+  ['Backend', 'Laravel, Next.js, Go, NestJS'],
+  ['Education', 'Informatics, Universitas Sebelas Maret, 2023 to now'],
+];
+---
+
+<section id="about" data-stop class="py-20 md:py-28">
+  <h2 class="reveal text-center text-[clamp(2.4rem,6vw,5.5rem)] leading-[1.1] tracking-tight">
+    About me. <em class="inline-block pb-1">Let’s connect.</em>
+  </h2>
+
+  <div class:list={['mx-auto mt-14 grid max-w-4xl items-start gap-12 md:mt-20 md:gap-16', portrait && 'md:grid-cols-[minmax(0,15rem)_1fr]']}>
+    {portrait && (
+      <figure class="reveal mx-auto w-56 md:w-full">
+        <div class="bg-ink mx-[-0.6rem] h-1.5 rounded-sm" />
+        <div class="border-ink border-x p-2">
+          <Image src={portrait} alt="Portrait of Mario" widths={[320, 640]} sizes="15rem" class="block w-full grayscale transition-[filter] duration-700 hover:grayscale-0" />
+        </div>
+        <div class="bg-ink mx-[-0.6rem] h-1.5 rounded-sm" />
+      </figure>
+    )}
+    <div class:list={['reveal space-y-5 text-xl leading-normal md:text-2xl', !portrait && 'mx-auto max-w-2xl text-center']}>
+      <p>I am a full-stack web developer and an Informatics undergraduate at Universitas Sebelas Maret, Surakarta.</p>
+      <p>I develop web applications end to end, from interface design to database structure, with a focus on clean and maintainable code.</p>
+      <p class:list={['flex flex-wrap gap-x-6 gap-y-2 pt-3 font-mono text-xs', !portrait && 'justify-center']}>
+        <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="underline" href={site.linkedin}>LinkedIn</a>
+        <a class="underline" href={site.github}>GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <dl class="mx-auto mt-24 max-w-4xl font-mono text-xs leading-6">
+    {facts.map(([label, value]) => (
+      <div class="reveal border-rule grid gap-1 border-t py-4 md:grid-cols-[15rem_1fr] md:gap-16">
+        <dt class="text-muted uppercase">{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

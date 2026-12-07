@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+---
+
+<nav class="border-rule relative z-10 flex justify-between gap-4 border-b px-4 py-4 font-mono text-xs uppercase md:px-9">
+  <a href="/">{site.shortName}</a>
+  <span class="flex gap-4 md:gap-5">
+    <a class="hover:underline" href="/#work">Work</a>
+    <a class="hover:underline max-sm:hidden" href="/#organisation">Organisation</a>
+    <a class="hover:underline" href="/#about">About</a>
+    <a class="hover:underline" href="/#contact">Contact</a>
+  </span>
+</nav>

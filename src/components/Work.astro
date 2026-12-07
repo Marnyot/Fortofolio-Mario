@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/site';
+
+// [words, italic?]
+const sentence: [string, boolean][] = [
+  ['I build web apps that are', false],
+  ['simple to use', true],
+  ['and easy to keep running.', false],
+];
+const words = sentence.flatMap(([text, italic]) => text.split(' ').map((word) => ({ word, italic })));
+---
+
+<section id="work" data-stop class="py-20 md:py-28">
+  <h2 class="say max-w-4xl text-[clamp(2rem,4.2vw,4rem)] leading-[1.12] tracking-tight">
+    {words.map(({ word, italic }, i) => (
+      <Fragment><span class:list={['word', italic && 'italic']} style={`--i:${i}`}>{word}</span>{' '}</Fragment>
+    ))}
+  </h2>
+
+  <ul class="index border-rule mt-14 border-t md:mt-20">
+    {
+      projects.map((project) => (
+        <li class="reveal border-rule border-b">
+          <a class="row relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 py-6 md:py-8" href={`/work/${project.slug}`}>
+            <span class="name text-5xl leading-none md:text-[clamp(3rem,5.5vw,5.5rem)]">{project.name}</span>
+            <span class="text-muted font-mono text-xs">{project.kind}</span>
+            <span class="peek" aria-hidden="true">
+              <span class="paper">
+                {project.image ? (
+                  <Image src={project.image} alt="" widths={[480, 900, 1200]} sizes="(min-width: 768px) 34vw, 85vw" loading="eager" fetchpriority="low" class:list={['art', project.image.height > project.image.width && 'tall']} />
+                ) : (
+                  <span class="art grid place-items-center px-6 text-center text-xl italic">{project.info}</span>
+                )}
+              </span>
+              <span class="rod left"></span>
+              <span class="rod right"></span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

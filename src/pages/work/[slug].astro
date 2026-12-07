@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Contact from '../../components/Contact.astro';
+import { projects, site, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+---
+
+<Base title={`${project.name}, ${site.name}`} description={project.info}>
+  <Nav />
+  <main class="px-4 md:px-9">
+    <h1 class="rise pt-16 pb-14 text-[clamp(3rem,9vw,8rem)] leading-none tracking-tight italic md:pt-24">{project.name}</h1>
+
+    <div class="rise grid gap-12 [animation-delay:150ms] md:grid-cols-2 md:gap-20">
+      <div class="max-w-xl">
+        <h2 class="font-mono text-xs uppercase">Project info</h2>
+        <p class="mt-3 text-2xl leading-snug">{project.info}</p>
+        <h2 class="mt-10 font-mono text-xs uppercase">What I did</h2>
+        <ul class="mt-3 space-y-2 text-xl leading-snug">
+          {project.did.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+
+      <dl class="grid content-start grid-cols-[6rem_1fr] gap-y-4 font-mono text-xs leading-6">
+        <dt class="uppercase">Role</dt>
+        <dd>{project.role}</dd>
+        <dt class="uppercase">Year</dt>
+        <dd>{project.year}</dd>
+        <dt class="uppercase">Stack</dt>
+        <dd>{project.stack.join(', ')}</dd>
+        {project.live && (
+          <>
+            <dt class="uppercase">Live</dt>
+            <dd><a class="underline" href={project.live}>{new URL(project.live).hostname}</a></dd>
+          </>
+        )}
+      </dl>
+    </div>
+
+    {project.image && (
+      <figure class="reveal border-ink mt-20 border p-1.5">
+        <Image src={project.image} alt={project.alt!} widths={[640, 1200, 1440]} sizes="100vw" class="w-full" loading="eager" />
+      </figure>
+    )}
+    {project.phone && (
+      <figure class="reveal border-ink mx-auto mt-8 w-full max-w-sm border p-1.5">
+        <Image src={project.phone.image} alt={project.phone.alt} widths={[375]} class="w-full" />
+      </figure>
+    )}
+
+    <a class="border-rule group mt-24 flex flex-wrap items-baseline justify-between gap-4 border-t py-10" href={`/work/${next.slug}`}>
+      <span class="font-mono text-xs uppercase">Next project</span>
+      <span class="text-4xl group-hover:italic md:text-6xl">{next.name}</span>
+    </a>
+  </main>
+  <Contact />
+</Base>

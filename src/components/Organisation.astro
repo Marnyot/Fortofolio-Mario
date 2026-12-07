@@ -1,0 +1,20 @@
+---
+import { organisations } from '../data/site';
+---
+
+<section id="organisation" data-stop class="py-20 md:py-28">
+  <h2 class="reveal max-w-3xl text-3xl leading-tight md:text-5xl">Away from the keyboard, <em>I organise people</em>.</h2>
+  <ul class="border-rule mt-14 border-t">
+    {
+      organisations.map((item) => (
+        <li class="reveal border-rule grid gap-2 border-b py-6 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-10">
+          <div>
+            <h3 class="text-3xl leading-tight">{item.role}</h3>
+            <p class="text-muted mt-2 font-mono text-xs">{item.place}, {item.when}</p>
+          </div>
+          <p class="text-lg leading-snug md:text-right">{item.note}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

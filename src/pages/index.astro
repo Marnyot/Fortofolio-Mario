@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Organisation from '../components/Organisation.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base>
+  <Hero />
+  <!-- the river from the hero keeps flowing beside everything below it -->
+  <div id="downstream" class="relative overflow-hidden">
+    <svg id="river" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></svg>
+    <svg id="raft" class="pointer-events-none absolute top-0 left-0 size-px overflow-visible will-change-transform" aria-hidden="true">
+      <path class="line land" d="M0 -26C11 -14 11 14 0 26C-11 14 -11 -14 0 -26Z"></path>
+      <path class="line" d="M-7 -6H7M-7 6H7M9 -20L-15 24"></path>
+      <circle class="ink" cx="0" cy="12" r="3.5"></circle>
+    </svg>
+    <main class="relative pt-40 pr-4 pb-40 pl-16 md:pb-64 md:pt-64 md:pr-9 md:pl-[min(22vw,20rem)]">
+      <Work />
+      <Organisation />
+      <About />
+    </main>
+  </div>
+  <Contact river />
+</Base>
+
+<script>
+  import '../scripts/river.js';
+</script>
