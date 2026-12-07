@@ -1,60 +1,95 @@
 {
-  "version": 1,
   "skills": {
     "Tailwind-CSS": {
+      "computedHash": "129aaa0a26b97d4fd4579332c0f88d365e396f40a1c3d708fba384748af27ab8",
       "source": "smithery.ai",
-      "sourceType": "well-known",
-      "computedHash": "a380a103f8aac9cc5d842dc443483dee0c66bfce42b4e5f5def8e5529cd63e19"
+      "sourceType": "well-known"
+    },
+    "design-system": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "2913be4d68c05d341ee7e07cc4ea7539004c6885a8e19dd2e2f23c40636868bd",
+      "skillPath": "skills/design-system/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "frontend-a11y": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "a75b4ef44b6b14f0eef8e48238f6e8e15c44cf3d329bf517e6bbc471de74efd2",
+      "skillPath": "skills/frontend-a11y/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "frontend-design-direction": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "f7b6c8d0883c750ee2fa2e4572c07bfe25699fd338305a2d9f7061b76e1a2d1a",
+      "skillPath": "skills/frontend-design-direction/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
     },
     "gsap-core": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "b891c9ed42d9319685250231085ebe21538f2c844613b277b9dd2b3ff529a542"
+      "sourceType": "github"
     },
     "gsap-frameworks": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "08b3917649997d53f94a9831b5db21afafafc89ee3a9a020d2471c69c336bdd6"
+      "sourceType": "github"
     },
     "gsap-performance": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "da73dbf11663abb1a880e1796367f84b19877db4a16186b36d1dce96fe0ce983"
+      "sourceType": "github"
     },
     "gsap-plugins": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "50a320904c3053a1a7d01ea95235944814d18c0b5958f17e38046504aa6078a8"
+      "sourceType": "github"
     },
     "gsap-react": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "255206fb6a4a079ad73b4a12e7c63197dc451a8549c7ac4e852b50ff74ef3bd6"
+      "sourceType": "github"
     },
     "gsap-scrolltrigger": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "358dd3381c74fc4be8db5a94e0cd008bf0fa7c1ccd45999671b0d61b9d9ffd9b"
+      "sourceType": "github"
     },
     "gsap-timeline": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "e7c07909bb427f74e1bda1ff716bd97ae166269382f7abbd649c0d1ba8f6e0ec"
+      "sourceType": "github"
     },
     "gsap-utils": {
+      "computedHash": "",
       "source": "greensock/gsap-skills",
-      "sourceType": "github",
-      "computedHash": "72af4a036d417d6eaef7478eca2f28e760631fb78db822ba34a9c706797aab62"
+      "sourceType": "github"
     },
     "next-best-practices": {
+      "computedHash": "",
       "source": "vercel-labs/next-skills",
-      "sourceType": "github",
-      "computedHash": "db85045827ebeb83ac8dbc992b69188755eeb74dcf01cbf5e694d58aa494a106"
+      "sourceType": "github"
+    },
+    "seo": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "d3ab36bacbd4631faeff5d5e6d1ab3ca93fb9af33303fc25528ff650d842b1d0",
+      "skillPath": "skills/seo/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
+      "computedHash": "",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
