@@ -60,7 +60,7 @@ if (wrap && svg) {
 
     // grass and trees on the banks
     for (let y = 120; y < H - 40; y += narrow ? 130 : 86) {
-      const side = rnd(0, 1) > 0.45 ? 1 : -1;
+      const side = !narrow && rnd(0, 1) > 0.45 ? 1 : -1; // on phones the right bank touches the text
       const x = centre(y) + side * (half(y) + (narrow ? 8 : rnd(18, 44)));
       if (rnd(0, 1) > 0.55 && !narrow) {
         const r = rnd(5, 11);

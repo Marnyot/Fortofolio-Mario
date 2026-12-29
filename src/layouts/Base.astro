@@ -1,13 +1,16 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
+import card from '../assets/card.png';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  image?: ImageMetadata;
 }
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, image = card } = Astro.props;
+const preview = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
 ---
 
 <!doctype html>
@@ -20,6 +23,9 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
     <Font cssVariable="--font-gambetta" preload />
     <!-- set the palette before first paint to avoid a light flash at night -->

@@ -155,7 +155,7 @@ new IntersectionObserver(([entry]) => scene.classList.toggle('paused', !entry.is
 // phones: frame the mountain instead of cropping it
 const narrow = matchMedia('(max-width: 760px)');
 const frame = () => {
-  scene.setAttribute('viewBox', narrow.matches ? '400 100 940 500' : '0 0 1440 600');
+  scene.setAttribute('viewBox', narrow.matches ? '540 95 660 525' : '0 0 1440 600');
   scene.setAttribute('preserveAspectRatio', narrow.matches ? 'xMidYMax meet' : 'xMidYMax slice');
 };
 narrow.addEventListener('change', frame);

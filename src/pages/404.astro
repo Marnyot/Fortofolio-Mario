@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found, ${site.name}`}>
+  <div class="grid min-h-svh grid-rows-[auto_1fr_auto]">
+    <Nav />
+    <main class="px-4 pt-16 md:px-9 md:pt-24">
+      <h1 class="rise text-[clamp(3rem,9vw,8rem)] leading-none tracking-tight italic">Lost downstream</h1>
+      <p class="rise mt-8 max-w-xl text-2xl leading-snug [animation-delay:150ms]">
+        There is no page at this address. <a class="underline" href="/">Go back home</a> or <a class="underline" href="/#work">see the projects</a>.
+      </p>
+    </main>
+    <Contact />
+  </div>
+</Base>

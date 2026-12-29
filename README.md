@@ -11,8 +11,10 @@ pnpm build    # static output in dist/
 - Content: `src/data/site.ts`
 - Screenshots: `src/assets/projects/`
 - Portrait for the About section: add `src/assets/portrait.jpg` (optional)
+- CV: `/cv` is built from `src/data/site.ts`. After changing it, print that page to PDF (A4, no headers) over `public/mario-valentino-ardhana-cv.pdf`
+- Link preview for the home page: `src/assets/card.png`
 - Hero drawing: `src/scripts/landscape.js`
 
 The scenery follows the time in Surakarta (WIB). Add `#pagi`, `#siang`, `#sore` or `#malam` to the URL and reload to preview each one.
 
-If you deploy to Vercel, set the project's root directory to the repository root.
+Live at https://mariovalentino.vercel.app

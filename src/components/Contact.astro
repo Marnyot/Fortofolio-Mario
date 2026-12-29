@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Links from './Links.astro';
 
 // `river`: the page's river flows into this water, so the shore opens in the middle.
 const { river = false } = Astro.props as { river?: boolean };
@@ -21,7 +22,7 @@ const clumps = [[70, 262, 11], [170, 258, 7], [1090, 256, 9], [1210, 262, 14], [
 }));
 ---
 
-<footer id="contact" class:list={['relative overflow-x-clip', river && '-mt-36 md:-mt-40']}>
+<footer id="contact" class:list={['relative overflow-x-clip print:hidden', river && '-mt-36 md:-mt-40']}>
   <svg class="block h-64 w-full md:h-72" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     {river ? (
       <path class="line" d="M-20 148C220 144 440 153 627 150 M813 150C1000 154 1240 142 1460 148" />
@@ -46,12 +47,10 @@ const clumps = [[70, 262, 11], [170, 258, 7], [1090, 256, 9], [1210, 262, 14], [
       </g>
     ))}
   </svg>
-  <div class="border-rule flex flex-wrap justify-between gap-x-8 gap-y-3 border-t px-4 py-5 font-mono text-xs md:px-9">
+  <div class="border-rule flex flex-wrap items-center justify-between gap-x-8 border-t px-4 py-3 font-mono text-xs md:px-9">
     <span>© {new Date().getFullYear()} {site.name}</span>
-    <span class="flex flex-wrap gap-x-5 gap-y-2">
-      <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="underline" href={site.linkedin}>LinkedIn</a>
-      <a class="underline" href={site.github}>GitHub</a>
+    <span class="-mr-3 flex max-sm:-ml-3">
+      <Links />
     </span>
   </div>
 </footer>
