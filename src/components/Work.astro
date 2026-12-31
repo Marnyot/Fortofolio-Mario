@@ -22,16 +22,13 @@ const words = sentence.flatMap(([text, italic]) => text.split(' ').map((word) =>
     {
       projects.map((project) => (
         <li class="reveal border-rule border-b">
-          <a class="row relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 py-6 md:py-8" href={`/work/${project.slug}`}>
+          <a class="row relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 py-6 md:grid md:grid-cols-[1fr_auto] md:py-8" href={`/work/${project.slug}`}>
             <span class="name text-5xl leading-none md:text-[clamp(3rem,5.5vw,5.5rem)]">{project.name}</span>
             <span class="text-muted font-mono text-xs">{project.kind}</span>
+            <span class="about w-full max-w-md text-lg leading-snug md:max-w-[min(28rem,30vw)]">{project.info}</span>
             <span class="peek" aria-hidden="true">
               <span class="paper">
-                {project.image ? (
-                  <Image src={project.image} alt="" widths={[480, 900, 1200]} sizes="(min-width: 768px) 34vw, 85vw" loading="eager" fetchpriority="low" class:list={['art', project.image.height > project.image.width && 'tall']} />
-                ) : (
-                  <span class="art grid place-items-center px-6 text-center text-xl italic">{project.info}</span>
-                )}
+                <Image src={project.image} alt="" widths={[480, 900, 1200]} sizes="(min-width: 768px) 34vw, 85vw" loading="eager" fetchpriority="low" class:list={['art', project.image.height > project.image.width && 'tall']} />
               </span>
               <span class="rod left"></span>
               <span class="rod right"></span>

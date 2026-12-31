@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { Shot } from '../data/site';
+
+interface Props extends Omit<Shot, 'caption'> {
+  caption?: string;
+  lead?: boolean;
+  class?: string;
+}
+const { image, alt, caption, lead = false, class: className } = Astro.props;
+const phone = image.width < 1000;
+// long pages are cropped from the top; wide pictures keep their own shape so nothing is cut at the sides
+const ratio = phone ? 9 / 19 : Math.max(16 / 10, image.width / image.height);
+---
+
+<figure class:list={[className, phone && 'w-full max-w-56']}>
+  <a class="border-ink group block border p-1.5" href={image.src} aria-label={`Open full picture: ${alt}`}>
+    <span class="block overflow-hidden" style={`aspect-ratio:${ratio}`}>
+      <Image
+        src={image}
+        alt={alt}
+        widths={phone ? [240, 375] : [480, 900, 1440]}
+        sizes={phone ? '14rem' : lead ? '(min-width: 960px) 56rem, 100vw' : '(min-width: 768px) 24rem, 100vw'}
+        loading={lead ? 'eager' : 'lazy'}
+        class="h-full w-full object-cover object-top transition-[scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.02]"
+      />
+    </span>
+  </a>
+  {caption && <figcaption class="text-muted mt-3 font-mono text-xs leading-5">{caption}</figcaption>}
+</figure>

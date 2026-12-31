@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import Links from '../components/Links.astro';
+import { organisations, projects, site } from '../data/site';
+
+// Apotek Asasi is the job, the others are projects.
+const [job, ...own] = projects;
+const work = [
+  { title: 'Experience', items: [job] },
+  { title: 'Projects', items: own },
+];
+const skills = [
+  ['Languages', 'TypeScript, JavaScript, PHP, Go'],
+  ['Frontend', 'React, Next.js, Tailwind CSS'],
+  ['Backend', 'Laravel, Next.js, NestJS, Go'],
+];
+const part = 'border-rule grid gap-x-10 gap-y-5 border-t py-8 md:grid-cols-[9rem_1fr] print:grid-cols-[7rem_1fr] print:gap-x-6 print:py-3';
+const label = 'text-muted font-mono text-xs leading-7 uppercase';
+const row = 'flex flex-wrap items-baseline justify-between gap-x-6';
+const when = 'text-muted font-mono text-xs';
+---
+
+<Base title={`CV, ${site.name}`} description={`CV of ${site.name}. ${site.description}`}>
+  <Nav />
+  <main class="mx-auto max-w-4xl px-4 pb-16 text-lg leading-normal md:px-9 print:max-w-none print:p-0 print:text-base print:leading-snug">
+    <header class="rise pt-16 pb-12 md:pt-24 print:pt-0 print:pb-4">
+      <h1 class="text-[clamp(2.4rem,6vw,4.5rem)] leading-none tracking-tight italic print:text-3xl print:not-italic">{site.name}</h1>
+      <p class="mt-5 max-w-2xl print:mt-2 print:max-w-none">
+        Full-stack developer and seventh-semester Informatics student. I build web applications end to end with Laravel, Next.js and TypeScript, and care about code that stays easy to maintain. I use AI tools such as Claude Code and Codex, and keep the architecture, review and quality in my own hands.
+      </p>
+      <p class="mt-6 flex flex-wrap items-center gap-x-1 font-mono text-xs print:mt-3 print:gap-x-4">
+        <span class="mr-3 print:mr-0">Surakarta, Indonesia</span>
+        <Links />
+      </p>
+      <a class="border-ink hover:bg-ink hover:text-paper mt-8 inline-block border px-5 py-3 font-mono text-xs transition-colors duration-300 print:hidden" href={site.cv} download>Download PDF</a>
+    </header>
+
+    {work.map(({ title, items }) => (
+      <section class={part}>
+        <h2 class={label}>{title}</h2>
+        <div class="space-y-8 print:space-y-3">
+          {items.map((project) => (
+            <article class="break-inside-avoid">
+              <div class={row}>
+                <h3 class="text-2xl print:text-lg">{project.live ? <a class="hover:italic" href={project.live}>{project.name}</a> : project.name}</h3>
+                <span class={when}>{project.when}</span>
+              </div>
+              <p class="text-muted">{project.role}. {project.kind}.</p>
+              <ul class="mt-2 list-disc space-y-1 pl-5 print:mt-1 print:space-y-0">
+                {project.did.map((line) => <li>{line}</li>)}
+              </ul>
+              <p class="mt-2 font-mono text-xs leading-5 print:mt-1">{project.stack.join(', ')}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class={part}>
+      <h2 class={label}>Education</h2>
+      <div class="space-y-5 print:space-y-2">
+        <div>
+          <div class={row}><h3 class="text-2xl print:text-lg">Universitas Sebelas Maret</h3><span class={when}>2023 to now</span></div>
+          <p>Bachelor of Informatics, GPA 3.69 of 4.00</p>
+        </div>
+        <div>
+          <div class={row}><h3 class="text-2xl print:text-lg">Eduwork</h3><span class={when}>Jul to Aug 2026</span></div>
+          <p>Full-stack web programming bootcamp, from plain PHP and MySQL to Laravel</p>
+        </div>
+      </div>
+    </section>
+
+    <section class={part}>
+      <h2 class={label}>Organisation</h2>
+      <ul class="space-y-5 print:space-y-2">
+        {organisations.map((item) => (
+          <li class="break-inside-avoid">
+            <div class={row}><h3 class="text-2xl print:text-lg">{item.role}</h3><span class={when}>{item.place}, {item.when}</span></div>
+            <p>{item.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={part}>
+      <h2 class={label}>Skills</h2>
+      <dl class="grid grid-cols-[6rem_1fr] gap-y-2 print:gap-y-0">
+        {skills.map(([name, value]) => (
+          <Fragment><dt class="text-muted">{name}</dt><dd>{value}</dd></Fragment>
+        ))}
+      </dl>
+    </section>
+  </main>
+  <Contact />
+</Base>
